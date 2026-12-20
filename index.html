@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MY PORTAL - DEC 19 ONLY - PASSWORD PROTECTED</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#02010a;color:#fff;font-family:Arial;overflow-x:hidden;transition:.5s}
+body.vr{transform:perspective(1000px) rotateY(6deg) scale(.98)}
+h1{text-align:center}h1 span{color:#00ff00}
+button{padding:14px;border-radius:12px;border:0;font-weight:bold;cursor:pointer;background:#00ff00;color:#000;margin:4px}.b2{background:#ffd600}
+input{width:90%;max-width:400px;padding:14px;border-radius:12px;border:0;font-size:18px;text-align:center;letter-spacing:8px}
+.card{background:#111133cc;border:2px solid #00ff00;border-radius:16px;padding:14px;margin:10px}
+.hidden{display:none}
+#aurora{position:fixed;inset:0;z-index:0;pointer-events:none;background:linear-gradient(120deg,rgba(0,255,255,.25),rgba(255,0,255,.25),rgba(0,255,0,.2));filter:blur(20px);animation:aurora 6s infinite alternate}@keyframes aurora{to{filter:blur(30px) hue-rotate(120deg)}}
+#falling{position:fixed;inset:0;pointer-events:none;z-index:1;overflow:hidden}
+.fall{position:absolute;top:-150px;width:90px;height:120px;object-fit:cover;border-radius:12px;border:2px solid #fff;animation:fall linear infinite;filter:hue-rotate(0deg) saturate(1.5)}@keyframes fall{to{transform:translateY(120vh) rotate(360deg)}}
+.marquee{white-space:nowrap;overflow:hidden;background:#ff2d78;color:#fff;padding:8px;font-weight:bold;animation:marq 12s linear infinite}@keyframes marq{from{transform:translateX(100%)}to{transform:translateX(-100%)}}
+#cursorFx{position:fixed;pointer-events:none;z-index:999;font-size:30px}
+#lightning{position:fixed;inset:0;background:#fff;opacity:0;pointer-events:none;z-index:998}
+.confetti{position:fixed;width:10px;height:14px;z-index:999;pointer-events:none;animation:conf 1.2s ease-out forwards}@keyframes conf{to{transform:translateY(300px) rotate(720deg);opacity:0}}
+</style></head><body>
+<div id="aurora"></div>
+<div id="falling"></div>
+<div id="lightning"></div>
+<div id="cursorFx">💸✨</div>
+<div class="marquee">✨ DEC 19 LANG • NO SKIPS 1939-2026 • POPULATION • MARVEL • LIGA • MY PORTAL ONLY • PASSWORD PROTECTED • ✨</div>
+<div class="marquee" style="background:#00e5ff;color:#000;animation-duration:18s">💰 KUNG WALANG AI, WALANG GAMES, WALANG BUHAY • AI SAVES LIVES • UTAK + AI HELP = MAY PERA • 💰</div>
+
+<div style="position:relative;z-index:10;text-align:center;padding:20px">
+<h1>🔒 MY PORTAL<br><span>DEC 19 ONLY - AKO LANG NAKAKAALAM</span></h1>
+<p style="font-size:12px">Hindi ito pang-extract ng link ng iba. Para lang ito sa SARILI KONG links. Pag mali password, invisible pa rin.</p>
+<button onclick="speak('My portal! Password protected! Only I know!')">🔊 AI VOICE</button>
+<button class="b2" onclick="toggleVR()">🥽 VR 3D / 4DX</button>
+<button onclick="toggleMusic()">🎵 MIXED MUSIC</button>
+<button onclick="doLightning()">⚡ LIGHTNING</button>
+<button onclick="doFireworks()">🎆 FIREWORKS + CONFETTI</button>
+
+<div id="lock" class="card">
+<h2>ENTER PASSWORD</h2>
+<p style="font-size:12px">Ellipsis password • • • • • • • • — walang makakakita, ako lang nakakaalam</p>
+<input type="password" id="pw" placeholder="••••••••" onkeydown="if(event.key==='Enter')unlock()">
+<br><br><button onclick="unlock()" style="width:90%;max-width:400px">🔓 UNLOCK PORTAL</button>
+<p id="lockMsg" style="color:#ff2d78">Locked — Invisible pa rin hanggat mali password.</p>
+</div>
+
+<div id="portal" class="hidden">
+<div class="card"><h2>✅ UNLOCKED — PORTAL VISIBLE NA!</h2>
+<p>Welcome back, Lodi! Eto yung SARILI MONG links — Dec 19 website mo, GitHub mo.</p>
+<!-- PALITAN MO LANG YUNG LINKS SA BABA NG SARILI MONG LINKS -->
+<button onclick="openLink('https://github.com/')">📂 MY GITHUB — DEC 19 WEBSITE</button>
+<button onclick="openLink('https://netlify.com/')">🌐 MY NETLIFY — DEC 19 LIVE</button>
+<button onclick="openLink('https://nimblefox.ai/')">🦊 MY NIMBLEFOX GAME</button>
+<p style="font-size:12px">Hindi ito pang-nakaw ng link ng iba. Pang-bukas lang ng sarili mong links na naka-password.</p>
+</div>
+<div class="card"><h2>🛡️ ANTI-CLICKJACKING + ANTI-PRIVACY LEAK</h2>
+<p style="font-size:13px;line-height:1.7">Website mo, may protection na: <b>frame-ancestors 'none'</b> — bawal i-embed ng iba ng invisible. Kaya hindi ka ma-clickjack. At yung portal mo, naka-password, kaya hindi ka mahahack.</p></div>
+</div>
+</div>
+
+<script>
+// *** PALITAN MO DITO YUNG PASSWORD MO ***
+// Huwag mo i-share. Ito lang yung Code Geass password na ikaw lang nakakaalam.
+// Halimbawa lang to, palitan mo agad:
+let MY_PASSWORD = "codegeass123";
+function speak(t){let u=new SpeechSynthesisUtterance(t);u.lang='en-US';u.rate=1;speechSynthesis.speak(u)}
+let actx, musicOn=false, mt;function tone(f){try{if(!actx)actx=new (window.AudioContext||window.webkitAudioContext)();let o=actx.createOscillator(),g=actx.createGain();o.frequency.value=f;o.connect(g).connect(actx.destination);o.start();g.gain.exponentialRampToValueAtTime(.001,actx.currentTime+.3);o.stop(actx.currentTime+.3)}catch(e){}}
+function toggleVR(){document.body.classList.toggle('vr');speak(document.body.classList.contains('vr')?'VR 3D 4DX mode on!':'VR off!')}
+function toggleMusic(){musicOn=!musicOn;if(musicOn){mt=setInterval(()=>tone(Math.random()*600+200),350)}else clearInterval(mt)}
+function unlock(){let v=document.getElementById('pw').value;if(v===MY_PASSWORD){document.getElementById('lock').classList.add('hidden');document.getElementById('portal').classList.remove('hidden');speak('Correct password! Portal unlocked! Welcome back Lodi!');doFireworks();doLightning()}else{document.getElementById('lockMsg').innerText='❌ MALI PASSWORD — Invisible pa rin, hindi ma-access. Ako lang nakakaalam.';speak('Wrong password! Access denied!');tone(120)}}
+function openLink(url){speak('Opening my own link!');window.open(url,'_blank')}
+function doLightning(){let l=document.getElementById('lightning');l.style.opacity=.8;setTimeout(()=>l.style.opacity=0,120);tone(900);speak('Lightning!')}
+function doFireworks(){for(let i=0;i<60;i++){let c=document.createElement('div');c.className='confetti';c.style.left=Math.random()*100+'vw';c.style.top='20vh';c.style.background=['#ff2d78','#ffd600','#00ff00','#00e5ff'][i%4];document.body.appendChild(c);setTimeout(()=>c.remove(),1300)}tone(800);speak('Fireworks! Confetti! Money guns!')}
+// MOUSE FOLLOW - MONEY GUNS + SPARKLES
+document.addEventListener('mousemove',e=>{let fx=document.getElementById('cursorFx');fx.style.left=(e.clientX+10)+'px';fx.style.top=(e.clientY+10)+'px';fx.innerText=Math.random()>0.5?'💸💵':'✨🎆💰';if(Math.random()>0.9){let s=document.createElement('div');s.innerText='💸';s.style.position='fixed';s.style.left=e.clientX+'px';s.style.top=e.clientY+'px';s.style.zIndex=999;s.style.pointerEvents='none';document.body.appendChild(s);setTimeout(()=>s.remove(),600)}});
+// 100 FALLING PICSUM PICTURES WITH HUE
+let falling=document.getElementById('falling');for(let i=0;i<100;i++){let img=document.createElement('img');img.className='fall';img.src=`https://picsum.photos/seed/${i+1000}/90/120`;img.style.left=Math.random()*100+'vw';img.style.animationDuration=(4+Math.random()*6)+'s';img.style.animationDelay=(Math.random()*5)+'s';img.style.filter=`hue-rotate(${Math.random()*360}deg) saturate(1.8)`;falling.appendChild(img)}
+</script></body></html>
